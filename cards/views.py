@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Card
 from .forms import CardForm
+import random
 
 
 def home(request):
@@ -39,3 +40,9 @@ def toggle_favorite(request, pk):
     card.is_favorite = not card.is_favorite
     card.save()
     return redirect("card_detail", pk=pk)
+
+
+def study(request):
+    cards = Card.objects.all()
+    card = random.choice(cards)
+    return render(request, "cards/study.html", {"card": card})
