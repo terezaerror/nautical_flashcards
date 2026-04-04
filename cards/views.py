@@ -45,4 +45,10 @@ def toggle_favorite(request, pk):
 def study(request):
     cards = Card.objects.all()
     card = random.choice(cards)
-    return render(request, "cards/study.html", {"card": card})
+
+    show_answer = request.GET.get("show") == "1"
+
+    return render(request, "cards/study.html", {
+        "card": card,
+        "show_answer": show_answer
+    })

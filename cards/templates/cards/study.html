@@ -6,14 +6,18 @@
 
 <h3>{{ card.term }}</h3>
 
-<p>{{ card.definition }}</p>
+{% if show_answer %}
+    <p>{{ card.definition }}</p>
 
-{% if card.example %}
-<p><i>{{ card.example }}</i></p>
+    {% if card.example %}
+        <p><i>{{ card.example }}</i></p>
+    {% endif %}
+
+    <br>
+    <a href="/study/">Next card</a>
+
+{% else %}
+    <a href="/study/?show=1">Show answer</a>
 {% endif %}
-
-<br>
-
-<a href="/study/">Next card</a>
 
 {% endblock %}
