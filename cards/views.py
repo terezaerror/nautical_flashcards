@@ -44,16 +44,29 @@ def toggle_favorite(request, pk):
 
 def study(request):
     card_id = request.GET.get("card")
+    only_favorites = request.GET.get("favorites") == "1"
+
+    if only_favorites:
+        cards = Card.objects.filter(is_favorite=True)
+    else:
+        cards = Card.objects.all()
+
+    if not cards:
+        return render(request, "cards/study.html", {
+            "card": None,
+            "show_answer": False,
+            "only_favorites": only_favorites
+        })
 
     if card_id:
         card = Card.objects.get(id=card_id)
     else:
-        cards = Card.objects.all()
         card = random.choice(cards)
 
     show_answer = request.GET.get("show") == "1"
 
     return render(request, "cards/study.html", {
         "card": card,
-        "show_answer": show_answer
+        "show_answer": show_answer,
+        "only_favorites": only_favorites
     })

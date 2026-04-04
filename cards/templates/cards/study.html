@@ -4,6 +4,16 @@
 
 <h2>Study Mode</h2>
 
+<p>
+<a href="/study/">All cards</a> |
+<a href="/study/?favorites=1">⭐ Favorites only</a>
+</p>
+
+{% if not card %}
+    <p>No cards available. Choose some favorites. </p>
+
+{% else %}
+
 <h3>{{ card.term }}</h3>
 
 {% if show_answer %}
@@ -14,10 +24,16 @@
     {% endif %}
 
     <br>
-    <a href="/study/">Next card</a>
+    <a href="/study/{% if only_favorites %}?favorites=1{% endif %}">
+        Next card
+    </a>
 
 {% else %}
-    <a href="/study/?card={{ card.id }}&show=1">Show answer</a>
+    <a href="/study/?card={{ card.id }}&show=1{% if only_favorites %}&favorites=1{% endif %}">
+        Show answer
+    </a>
+{% endif %}
+
 {% endif %}
 
 {% endblock %}
