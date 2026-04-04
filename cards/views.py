@@ -32,3 +32,10 @@ def edit_card(request, pk):
         form.save()
         return redirect("card_detail", pk=pk)
     return render(request, "cards/form.html", {"form": form})
+
+
+def toggle_favorite(request, pk):
+    card = get_object_or_404(Card, pk=pk)
+    card.is_favorite = not card.is_favorite
+    card.save()
+    return redirect("card_detail", pk=pk)
