@@ -4,4 +4,4 @@ from .models import Card
 class CardForm(forms.ModelForm):
     class Meta:
         model = Card
-        fields = ["term", "definition", "example"]
+        fields = ["term", "definition", "example", "category"]

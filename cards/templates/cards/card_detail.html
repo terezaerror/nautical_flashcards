@@ -4,12 +4,26 @@
 
 <h2>{{ card.term }}</h2>
 
+<p><b>Category:</b> {{ card.category }}</p>
+
 <p>{{ card.definition }}</p>
 
 {% if card.example %}
 <p><i>{{ card.example }}</i></p>
 {% endif %}
 
-<a href="/edit/{{ card.id }}/">Edit</a>
+<br>
+
+<a href="/favorite/{{ card.id }}/">
+    {% if card.is_favorite %}
+        ⭐ Remove from favorites
+    {% else %}
+        ☆ Add to favorites
+    {% endif %}
+</a>
+
+<br><br>
+
+<a href="/edit/{{ card.id }}/">Edit card</a>
 
 {% endblock %}
