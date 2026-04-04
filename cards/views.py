@@ -1,3 +1,34 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import Card
+from .forms import CardForm
 
-# Create your views here.
+
+def home(request):
+    return render(request, "cards/home.html")
+
+
+def card_list(request):
+    cards = Card.objects.all()
+    return render(request, "cards/card_list.html", {"cards": cards})
+
+
+def card_detail(request, pk):
+    card = get_object_or_404(Card, pk=pk)
+    return render(request, "cards/card_detail.html", {"card": card})
+
+
+def add_card(request):
+    form = CardForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        return redirect("card_list")
+    return render(request, "cards/form.html", {"form": form})
+
+
+def edit_card(request, pk):
+    card = get_object_or_404(Card, pk=pk)
+    form = CardForm(request.POST or None, instance=card)
+    if form.is_valid():
+        form.save()
+        return redirect("card_detail", pk=pk)
+    return render(request, "cards/form.html", {"form": form})
