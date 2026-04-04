@@ -1,0 +1,15 @@
+{% extends "cards/base.html" %}
+
+{% block content %}
+
+<h2>{{ card.term }}</h2>
+
+<p>{{ card.definition }}</p>
+
+{% if card.example %}
+<p><i>{{ card.example }}</i></p>
+{% endif %}
+
+<a href="/edit/{{ card.id }}/">Edit</a>
+
+{% endblock %}
