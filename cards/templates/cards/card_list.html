@@ -1,12 +1,15 @@
 {% extends "cards/base.html" %}
 
 {% block content %}
+
 <h2>All Cards</h2>
 
 {% for card in cards %}
     <p>
         <a href="/cards/{{ card.id }}/">{{ card.term }}</a>
     </p>
+{% empty %}
+    <p>No cards yet. Add your first one!</p>
 {% endfor %}
 
 {% endblock %}
