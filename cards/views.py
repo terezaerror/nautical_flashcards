@@ -43,8 +43,13 @@ def toggle_favorite(request, pk):
 
 
 def study(request):
-    cards = Card.objects.all()
-    card = random.choice(cards)
+    card_id = request.GET.get("card")
+
+    if card_id:
+        card = Card.objects.get(id=card_id)
+    else:
+        cards = Card.objects.all()
+        card = random.choice(cards)
 
     show_answer = request.GET.get("show") == "1"
 
