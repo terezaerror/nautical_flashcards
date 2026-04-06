@@ -2,37 +2,48 @@
 
 {% block content %}
 
-<h2>Study Mode</h2>
+<h2 style="text-align: center;">Study Mode ⚓</h2>
 
-<p>
-<a href="/study/">All cards</a> |
-<a href="/study/?favorites=1">⭐ Favorites only</a>
-</p>
+<div style="text-align: center; margin-bottom: 20px;">
+    <a href="/study/">All cards</a> |
+    <a href="/study/?favorites=1">⭐ Favorites only</a>
+</div>
 
 {% if not card %}
-    <p>No cards available. Choose some favorites. </p>
+
+    <p style="text-align: center;">No cards available. Add some or mark favorites ⭐</p>
 
 {% else %}
 
-<h3>{{ card.term }}</h3>
+<div style="text-align: center;">
 
-{% if show_answer %}
-    <p>{{ card.definition }}</p>
+    <h3 style="font-size: 30px; margin-bottom: 20px;">
+        {{ card.term }}
+    </h3>
 
-    {% if card.example %}
-        <p><i>{{ card.example }}</i></p>
+    {% if show_answer %}
+
+        <p style="font-size: 18px;">{{ card.definition }}</p>
+
+        {% if card.example %}
+            <p style="color: gray;"><i>{{ card.example }}</i></p>
+        {% endif %}
+
+        <br>
+
+        <a href="/study/{% if only_favorites %}?favorites=1{% endif %}">
+            <button>Next card →</button>
+        </a>
+
+    {% else %}
+
+        <a href="/study/?card={{ card.id }}&show=1{% if only_favorites %}&favorites=1{% endif %}">
+            <button>Show answer</button>
+        </a>
+
     {% endif %}
 
-    <br>
-    <a href="/study/{% if only_favorites %}?favorites=1{% endif %}">
-        Next card
-    </a>
-
-{% else %}
-    <a href="/study/?card={{ card.id }}&show=1{% if only_favorites %}&favorites=1{% endif %}">
-        Show answer
-    </a>
-{% endif %}
+</div>
 
 {% endif %}
 

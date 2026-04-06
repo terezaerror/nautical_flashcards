@@ -5,9 +5,10 @@
 <h2>All Cards</h2>
 
 {% for card in cards %}
-    <p>
-        <a href="/cards/{{ card.id }}/">{{ card.term }}</a>
-    </p>
+    <div class="card">
+        <a href="/cards/{{ card.id }}/"><b>{{ card.term }}</b></a>
+        {% if card.is_favorite %} ⭐ {% endif %}
+    </div>
 {% empty %}
     <p>No cards yet. Add your first one!</p>
 {% endfor %}

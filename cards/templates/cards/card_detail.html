@@ -4,7 +4,7 @@
 
 <h2>{{ card.term }}</h2>
 
-<p><b>Category:</b> {{ card.category }}</p>
+<p><b>Category:</b> {{ card.get_category_display }}</p>
 
 <p>{{ card.definition }}</p>
 
@@ -24,6 +24,8 @@
 
 <br><br>
 
-<a href="/edit/{{ card.id }}/">Edit card</a>
+<a href="/edit/{{ card.id }}/">
+    <button>Edit card</button>
+</a>
 
 {% endblock %}
