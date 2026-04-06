@@ -1,3 +1,5 @@
+"""Views for NautCards application"""
+
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Card
 from .forms import CardForm
